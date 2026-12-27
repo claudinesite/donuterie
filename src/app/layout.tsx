@@ -20,6 +20,19 @@ const title = "Le Petit Bleu, donuts artisanaux à Moncton";
 const description =
   "Dix donuts artisanaux et du café de spécialité à Moncton. Compose ta boîte de 6, 12 ou 24 et passe la chercher.";
 
+/** Polices du hero d'origine. */
+const dazzle = localFont({
+  src: "./fonts/dazzle-bold.otf",
+  variable: "--font-dazzle",
+  display: "swap",
+});
+
+const cottorway = localFont({
+  src: "./fonts/cottorway-regular.otf",
+  variable: "--font-cottorway",
+  display: "swap",
+});
+
 const caveat = localFont({
   src: "./fonts/caveat-latin.woff2",
   variable: "--font-caveat",
@@ -42,7 +55,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${anton.variable} ${dmSans.variable} ${caveat.variable} h-full antialiased`}
+      className={`${anton.variable} ${dmSans.variable} ${caveat.variable} ${dazzle.variable} ${cottorway.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white">
         {children}

@@ -57,32 +57,32 @@ export function Events() {
             <div className="mt-8"><MessageReady {...ready} onEdit={() => setReady(null)} /></div>
           ) : (
             <>
-              <p className="mt-5 text-[19px] leading-[1.5]">
+              <p className="mt-5 text-[17px] leading-[1.5]">
                 {fr
                   ? "Des boîtes sur mesure pour les grands jours, ou pour un mardi au bureau qui mérite mieux. Dis-nous l’essentiel, on te répond avec un prix."
                   : "Custom boxes for big days, or for a Tuesday at the office that deserves better. Tell us the basics and we’ll reply with a price."}
               </p>
               <form onSubmit={submit} className="mt-7 grid gap-4 sm:grid-cols-2">
-                <label className="text-[17px]">
+                <label className="text-[16px]">
                   {fr ? "Occasion" : "Occasion"}
                   <select name="occasion" className="pb-field mt-2">
                     {occasions[language].map((occasion) => <option key={occasion}>{occasion}</option>)}
                   </select>
                 </label>
-                <label className="text-[17px]">
+                <label className="text-[16px]">
                   {fr ? "Nombre d’invités" : "Number of guests"}
                   <input required name="guests" type="number" min={1} inputMode="numeric" className="pb-field mt-2" />
                 </label>
                 <DateField label="Date" value={date} min={now ? shopClock(now).iso : undefined} onChange={setDate} />
-                <label className="text-[17px]">
+                <label className="text-[16px]">
                   {fr ? "Ton nom" : "Your name"}
                   <input required name="name" autoComplete="name" className="pb-field mt-2" />
                 </label>
-                <label className="text-[17px] sm:col-span-2">
+                <label className="text-[16px] sm:col-span-2">
                   {fr ? "Une envie, une allergie ? (facultatif)" : "Any wishes or allergies? (optional)"}
                   <textarea name="details" rows={2} className="pb-field mt-2 h-auto py-3" />
                 </label>
-                <button type="submit" className="pb-button mt-2 h-14 px-7 text-[18px] sm:col-span-2 sm:justify-self-start">
+                <button type="submit" className="pb-button mt-2 h-12 px-6 text-[16px] sm:col-span-2 sm:justify-self-start">
                   {fr ? "Demander un prix" : "Ask for a price"}
                 </button>
               </form>

@@ -133,7 +133,7 @@
 }
 
 @theme inline {
-  --color-pb-blue: #0e98a3;
+  --color-pb-blue: #13a7b2;
   --color-pb-deep: #07515b;
   --color-pb-ink: #052e35;
   --color-pb-sky: #d5f1f3;
@@ -149,34 +149,38 @@
 }
 
 @layer components {
+  /* Grain ivoire du site d'origine : un papier un peu vintage sur tous les fonds bleus. */
+  :root { --pb-grain: url("./grain.webp") 0 0 / 220px 220px; }
+
+  .pb-grain {
+    background-image: url("./grain.webp");
+    background-size: 220px 220px;
+  }
+
   .pb-wrap {
     width: min(100% - 40px, 1320px);
     margin-inline: auto;
   }
 
-  .pb-section { padding-block: clamp(92px, 11vw, 176px); }
+  .pb-section { padding-block: clamp(80px, 9.5vw, 148px); }
 
   .pb-display {
     font-family: var(--font-anton), Impact, sans-serif;
     font-weight: 400;
     font-synthesis: none;
-    letter-spacing: 0.004em;
+    letter-spacing: 0.018em;
     text-transform: uppercase;
   }
 
   .pb-title {
-    font-size: clamp(52px, 7vw, 112px);
+    font-size: clamp(34px, 3.8vw, 56px);
     line-height: 1.18;
     text-wrap: balance;
   }
 
-  .pb-title-large { font-size: clamp(56px, 7.2vw, 112px); }
-  .pb-title-small { font-size: clamp(46px, 4.7vw, 76px); }
+  .pb-title-large { font-size: clamp(38px, 4.5vw, 66px); }
+  .pb-title-small { font-size: clamp(32px, 3vw, 43px); }
 
-  .pb-outline {
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: clamp(1.6px, 0.028em, 2.2px) currentColor;
-  }
 
   /* ---------- Bande défilante et damier ---------- */
   .pb-ticker {
@@ -202,10 +206,23 @@
     border-radius: 50%;
   }
 
+  /* Plein écran avec la bande et le damier. Il reste fixe, la suite de la page glisse dessus. */
+  .pb-hero {
+    position: relative;
+    height: calc(100svh - 64px);
+    min-height: 600px;
+  }
+
+  @media (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+    .pb-hero { position: sticky; top: 0; }
+  }
+
   .pb-checker {
     --square: 14px;
     height: calc(var(--square) * 2);
-    background: repeating-conic-gradient(#fff 0 25%, #0e98a3 0 50%) 50% 0 / calc(var(--square) * 2) calc(var(--square) * 2);
+    background:
+      var(--pb-grain),
+      repeating-conic-gradient(#fff 0 25%, var(--color-pb-blue) 0 50%) 50% 0 / calc(var(--square) * 2) calc(var(--square) * 2);
   }
 
   .pb-hand {
@@ -214,7 +231,6 @@
   }
 
   .pb-header { color: #fff; }
-  .pb-header[data-tone="blue"] { background: #08757f; }
   .pb-header[data-tone="white"] { background: #fff; color: #07515b; }
   .pb-header[data-open] { background: #07515b; color: #fff; }
 
@@ -251,101 +267,14 @@
   .pb-field {
     display: block;
     width: 100%;
-    height: 56px;
-    border: 2px solid #4d868d;
+    height: 50px;
+    border: 1.5px solid #4d868d;
     border-radius: 14px;
     background: #fff;
     padding-inline: 16px;
     color: #052e35;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 400;
-  }
-
-  /* ---------- Hero : le donut suspendu est le O de DONUTS ---------- */
-  .pb-hero {
-    display: flex;
-    min-height: calc(100svh - 68px);
-    flex-direction: column;
-    justify-content: space-between;
-    background-image:
-      linear-gradient(#08757f 72px, transparent 46%),
-      radial-gradient(ellipse 60% 60% at 38% 46%, rgb(255 255 255 / 0.14), transparent 70%);
-  }
-
-  .pb-hero-word {
-    --word: min(27.4vw, 43svh, 560px);
-    margin-top: clamp(100px, 15svh, 180px);
-    font-size: var(--word);
-    letter-spacing: 0;
-    line-height: 0.86;
-    text-align: center;
-    white-space: nowrap;
-    user-select: none;
-  }
-
-  .pb-hero-o {
-    position: relative;
-    display: inline-block;
-    width: 1.06em;
-    height: 0.859em;
-    vertical-align: baseline;
-  }
-
-  /* L'image fait 1024 x 1756 : donut de 674 px de large, centré à 1427 px du haut. */
-  .pb-swing-anchor {
-    position: absolute;
-    left: 50%;
-    bottom: calc(0.43em - 0.479em);
-    width: 1.49em;
-    height: 2.555em;
-    margin-left: -0.742em;
-  }
-
-  .pb-swing {
-    position: absolute;
-    inset: 0;
-    transform-origin: 49.5% 0;
-    filter: drop-shadow(0 0.09em 0.07em rgb(3 50 57 / 0.38));
-    will-change: transform;
-  }
-
-  .pb-swing-grab {
-    position: absolute;
-    left: 17%;
-    bottom: 0;
-    width: 66%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    cursor: grab;
-    touch-action: pan-y;
-  }
-
-  .pb-swing-grab:active { cursor: grabbing; }
-
-  .pb-hero-foot {
-    display: grid;
-    position: relative;
-    gap: 20px;
-    padding-block: 44px 40px;
-  }
-
-  @media (min-width: 1024px) {
-    .pb-hero-foot {
-      grid-template-columns: 1fr 1fr;
-      align-items: start;
-      padding-block: 32px 44px;
-    }
-  }
-
-  @media (max-aspect-ratio: 1/1) {
-    .pb-hero-word {
-      --word: min(56vw, 26svh);
-      margin-top: clamp(104px, 14svh, 200px);
-    }
-
-    .pb-hero-first,
-    .pb-hero-second { display: block; }
-    .pb-hero-second { font-size: 0.85em; margin-top: 0.09em; }
   }
 
   /* ---------- La boîte ---------- */
@@ -416,7 +345,7 @@
     transform: rotateX(180deg);
     background: linear-gradient(#fff 40%, #e3eceb);
     color: #07515b;
-    font-size: clamp(25px, 3.2vw, 48px);
+    font-size: clamp(23px, 2.7vw, 40px);
     line-height: 0.95;
   }
 
@@ -425,7 +354,7 @@
   .pb-box-lid-outside {
     background: #fff;
     box-shadow: 0 24px 40px -10px rgb(5 46 53 / 0.35);
-    font-size: clamp(60px, 7.6vw, 116px);
+    font-size: clamp(52px, 6.2vw, 92px);
     line-height: 1;
   }
 
@@ -434,7 +363,7 @@
     --stripe: clamp(44px, 6.25vw, 100px);
     height: clamp(110px, 12vw, 190px);
     transform-origin: top;
-    background: repeating-linear-gradient(90deg, #0e98a3 0 var(--stripe), #fff var(--stripe) calc(2 * var(--stripe)));
+    background: var(--pb-grain), repeating-linear-gradient(90deg, var(--color-pb-blue) 0 var(--stripe), #fff var(--stripe) calc(2 * var(--stripe)));
     filter: drop-shadow(0 12px 10px rgb(5 46 53 / 0.2));
     -webkit-mask:
       linear-gradient(#000 0 0) top / 100% calc(100% - var(--stripe) / 2 + 1px) no-repeat,
@@ -448,8 +377,8 @@
 
 @media (min-width: 1024px) {
   .pb-wrap { width: min(100% - 112px, 1320px); }
-  .pb-checker { --square: 24px; }
-  .pb-hero { min-height: calc(100svh - 88px); }
+  .pb-checker { --square: 20px; }
+  .pb-hero { height: calc(100svh - 76px); }
 }
 
 @keyframes pb-ticker {

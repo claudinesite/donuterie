@@ -87,7 +87,7 @@ export function DateField({ label, value, min, isClosed, onChange }: DateFieldPr
     .format(new Date(Date.UTC(year, monthIndex - 1, 1)));
 
   return (
-    <div ref={rootRef} className="relative min-w-0 text-[17px]">
+    <div ref={rootRef} className="relative min-w-0 text-[16px]">
       <label htmlFor={id}>{label}</label>
       <div className="relative mt-2">
         <input
@@ -115,16 +115,16 @@ export function DateField({ label, value, min, isClosed, onChange }: DateFieldPr
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 fill-none stroke-current stroke-[1.7]"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" strokeLinecap="round" /></svg>
         </button>
       </div>
-      <p id={`${id}-info`} aria-live="polite" className={`mt-1.5 text-[16px] leading-snug ${problem && !isTyping ? "text-[#A3262E]" : ""}`}>
+      <p id={`${id}-info`} aria-live="polite" className={`mt-1.5 text-[15px] leading-snug ${problem && !isTyping ? "text-[#A3262E]" : ""}`}>
         {problem ? (isTyping ? "" : problem) : value ? formatDate(value, language) : ""}
       </p>
 
       {isOpen ? (
         <div role="group" aria-label={monthLabel} className="absolute top-[88px] right-0 z-20 w-[308px] rounded-2xl bg-white p-3 text-pb-ink shadow-[0_14px_44px_rgba(5,46,53,.28)]">
           <div className="flex items-center justify-between">
-            <button type="button" disabled={min !== undefined && month <= min.slice(0, 7)} aria-label={fr ? "Mois précédent" : "Previous month"} className="size-10 cursor-pointer rounded-lg text-[22px] leading-none hover:bg-pb-sky disabled:cursor-default disabled:opacity-30" onClick={() => move(-1)}>‹</button>
-            <p aria-live="polite" className="text-[18px]">{monthLabel}</p>
-            <button type="button" aria-label={fr ? "Mois suivant" : "Next month"} className="size-10 cursor-pointer rounded-lg text-[22px] leading-none hover:bg-pb-sky" onClick={() => move(1)}>›</button>
+            <button type="button" disabled={min !== undefined && month <= min.slice(0, 7)} aria-label={fr ? "Mois précédent" : "Previous month"} className="size-10 cursor-pointer rounded-lg text-[18px] leading-none hover:bg-pb-sky disabled:cursor-default disabled:opacity-30" onClick={() => move(-1)}>‹</button>
+            <p aria-live="polite" className="text-[16px]">{monthLabel}</p>
+            <button type="button" aria-label={fr ? "Mois suivant" : "Next month"} className="size-10 cursor-pointer rounded-lg text-[18px] leading-none hover:bg-pb-sky" onClick={() => move(1)}>›</button>
           </div>
           <div className="mt-1 grid grid-cols-7 text-center">
             {[1, 2, 3, 4, 5, 6, 0].map((day) => (
@@ -140,7 +140,7 @@ export function DateField({ label, value, min, isClosed, onChange }: DateFieldPr
                   disabled={(min !== undefined && iso < min) || Boolean(isClosed?.(iso))}
                   aria-label={formatDate(iso, language)}
                   aria-pressed={iso === value}
-                  className="h-10 cursor-pointer rounded-lg text-[17px] hover:bg-pb-sky disabled:cursor-default disabled:text-pb-ink/35 disabled:hover:bg-transparent aria-pressed:bg-pb-deep aria-pressed:text-white"
+                  className="h-10 cursor-pointer rounded-lg text-[16px] hover:bg-pb-sky disabled:cursor-default disabled:text-pb-ink/35 disabled:hover:bg-transparent aria-pressed:bg-pb-deep aria-pressed:text-white"
                   onClick={() => {
                     setText(toText(iso));
                     onChange(iso);

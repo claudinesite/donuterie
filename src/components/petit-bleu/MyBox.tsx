@@ -20,7 +20,7 @@ export function MyBox() {
             <Image key={`${picks.length}-${index}`} src={donutImage(id)} alt="" width={44} height={44} className="-ml-3 size-11" />
           ))}
         </span>
-        <span className="text-[18px] whitespace-nowrap">
+        <span className="text-[16px] whitespace-nowrap">
           {language === "fr" ? `Ma boîte, ${picks.length} sur ${size}` : `My box, ${picks.length} of ${size}`}
         </span>
       </a>

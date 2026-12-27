@@ -34,7 +34,7 @@ export function Gallery() {
     <section ref={ref} className="pb-section bg-white text-pb-ink">
       <div className="pb-wrap flex flex-col gap-6 pb-12 lg:flex-row lg:items-start lg:justify-between lg:pb-20">
         <Title className="text-pb-deep" first={fr ? "Les prochains" : "The next ones"} second={fr ? "sortent ici" : "land here"} />
-        <p className="max-w-[34ch] text-[19px] leading-[1.6] lg:pt-4">
+        <p className="max-w-[34ch] text-[17px] leading-[1.6] lg:pt-4">
           {fr ? "Nouvelles saveurs et fournées du jour, d’abord sur Instagram : " : "New flavours and today’s batch, first on Instagram: "}
           <a href={instagramUrl} target="_blank" rel="noreferrer" className="text-pb-deep underline underline-offset-4">@{business.instagram}</a>
         </p>

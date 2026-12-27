@@ -13,15 +13,15 @@ function DrinkList({ title, drinks }: { title: string; drinks: readonly Drink[] 
   const { language } = useLanguage();
   return (
     <div>
-      <h3 className="text-[19px] text-pb-honey">{title}</h3>
+      <h3 className="text-[17px] text-pb-honey">{title}</h3>
       <ul className="mt-2">
         {drinks.map((drink) => (
           <li key={drink.name.fr} className="flex items-baseline justify-between gap-5 border-b border-white/25 py-4">
             <div>
-              <p className="pb-display text-[clamp(23px,1.8vw,28px)] leading-[1.2]">{drink.name[language]}</p>
-              <p className="mt-1 text-[16px] leading-snug text-white/85">{drink.note[language]}</p>
+              <p className="pb-display text-[clamp(18px,1.3vw,20px)] leading-[1.2]">{drink.name[language]}</p>
+              <p className="mt-1 text-[15px] leading-snug text-white/85">{drink.note[language]}</p>
             </div>
-            {showPrices ? <p className="shrink-0 text-[19px]">{formatPrice(drink.price, language)}</p> : null}
+            {showPrices ? <p className="shrink-0 text-[17px]">{formatPrice(drink.price, language)}</p> : null}
           </li>
         ))}
       </ul>

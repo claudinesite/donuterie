@@ -20,7 +20,7 @@ function LanguageSwitch({ className = "" }: { className?: string }) {
     <button
       type="button"
       lang={next}
-      className={`h-11 cursor-pointer rounded-full px-3 text-[16px] underline-offset-4 hover:underline ${className}`}
+      className={`h-11 cursor-pointer rounded-full px-3 text-[15px] underline-offset-4 hover:underline ${className}`}
       onClick={() => setLanguage(next)}
     >
       {next === "en" ? "English" : "Français"}
@@ -36,16 +36,15 @@ export function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   /**
-   * Fond opaque dès le premier pixel de défilement, posé directement et sans fondu :
-   * aucun titre ne peut passer à travers l'en-tête, même en défilant très vite.
+   * Le hero reste fixe : l'en-tête devient blanc quand le damier l'atteint, sans fondu,
+   * pour qu'aucun titre ne passe à travers.
    */
   useEffect(() => {
     const header = headerRef.current;
-    const hero = document.getElementById("accueil");
-    if (!header || !hero) return;
+    if (!header) return;
     const updateTone = () => {
-      const isPastHero = hero.getBoundingClientRect().bottom <= header.offsetHeight;
-      header.dataset.tone = isPastHero ? "white" : header.getBoundingClientRect().top <= 0 && window.scrollY > (header.previousElementSibling?.clientHeight ?? 0) ? "blue" : "clear";
+      const covered = document.getElementById("damier")?.getBoundingClientRect().top ?? 0;
+      header.dataset.tone = covered <= header.offsetHeight ? "white" : "clear";
     };
     updateTone();
     window.addEventListener("scroll", updateTone, { passive: true });
@@ -82,31 +81,31 @@ export function Header() {
           <a
             href="#accueil"
             aria-label={language === "fr" ? "Le Petit Bleu, retour en haut" : "Le Petit Bleu, back to top"}
-            className="mr-auto pb-hand text-[27px] leading-none whitespace-nowrap lg:text-[34px]"
+            className="mr-auto pb-hand text-[25px] leading-none whitespace-nowrap lg:text-[29px]"
             onClick={() => setIsOpen(false)}
           >
             Le petit bleu
           </a>
-          <nav aria-label={language === "fr" ? "Navigation principale" : "Main navigation"} className="hidden lg:block">
+          <nav aria-label={language === "fr" ? "Navigation principale" : "Main navigation"} className="hidden xl:block">
             <ul className="flex">
               {links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="flex h-11 items-center px-4 text-[17px] underline-offset-[6px] hover:underline">
+                  <a href={link.href} className="flex h-11 items-center px-3 text-[16px] underline-offset-[6px] 2xl:px-4 hover:underline">
                     {link[language]}
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
-          <LanguageSwitch className="hidden lg:block" />
-          <a id="ma-boite" href="#boite" aria-live="polite" className="pb-button h-11 px-4 text-[16px] sm:px-5" onClick={() => setIsOpen(false)}>{order}</a>
+          <LanguageSwitch className="hidden xl:block" />
+          <a id="ma-boite" href="#boite" aria-live="polite" className="pb-button h-11 px-4 text-[15px] sm:px-5" onClick={() => setIsOpen(false)}>{order}</a>
           <button
             ref={toggleRef}
             type="button"
             aria-expanded={isOpen}
             aria-controls="menu-mobile"
             aria-label={isOpen ? (language === "fr" ? "Fermer le menu" : "Close menu") : (language === "fr" ? "Ouvrir le menu" : "Open menu")}
-            className="relative -mr-2 size-11 cursor-pointer lg:hidden"
+            className="relative -mr-2 size-11 cursor-pointer xl:hidden"
             onClick={() => setIsOpen((open) => !open)}
           >
             <span className={`absolute left-2.5 h-[3px] w-6 rounded-full bg-current transition-transform duration-300 ${isOpen ? "top-[21px] rotate-45" : "top-[16px]"}`} />
@@ -118,20 +117,20 @@ export function Header() {
       <div
         id="menu-mobile"
         inert={!isOpen}
-        className={`fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-pb-deep px-5 pt-28 pb-10 text-white transition-[clip-path] duration-500 ease-[cubic-bezier(.7,0,.2,1)] lg:hidden ${isOpen ? "[clip-path:inset(0_0_0_0)]" : "[clip-path:inset(0_0_100%_0)]"}`}
+        className={`fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-pb-deep px-5 pt-28 pb-10 text-white transition-[clip-path] duration-500 ease-[cubic-bezier(.7,0,.2,1)] xl:hidden ${isOpen ? "[clip-path:inset(0_0_0_0)]" : "[clip-path:inset(0_0_100%_0)]"}`}
       >
         <nav aria-label="Menu">
           <ul>
             {links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="block pb-display py-1.5 text-[clamp(48px,15vw,84px)] leading-[1.12]" onClick={() => setIsOpen(false)}>
+                <a href={link.href} className="block pb-display py-1.5 text-[clamp(34px,10vw,52px)] leading-[1.12]" onClick={() => setIsOpen(false)}>
                   {link[language]}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-        <div className="mt-10 flex items-center justify-between text-[18px]">
+        <div className="mt-10 flex items-center justify-between text-[16px]">
           <a href={instagramUrl} target="_blank" rel="noreferrer" className="py-2 underline underline-offset-4">Instagram</a>
           <LanguageSwitch />
         </div>

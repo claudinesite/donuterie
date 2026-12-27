@@ -36,26 +36,26 @@ export function Visit() {
       <div className={`pb-wrap grid gap-14 pt-16 pb-28 lg:gap-[7vw] lg:pt-28 lg:pb-44 ${showHours ? "lg:grid-cols-[1fr_1.1fr]" : ""}`}>
         <div>
           <Title className="text-pb-deep" first={fr ? "Passe" : "Come"} second={fr ? "nous voir" : "see us"} />
-          <address className="mt-7 text-[clamp(21px,1.8vw,26px)] leading-[1.4] not-italic">
+          <address className="mt-7 text-[clamp(18px,1.3vw,20px)] leading-[1.4] not-italic">
             {business.address ?? (fr ? "Moncton, Nouveau-Brunswick" : "Moncton, New Brunswick")}
             {!business.address && isPreview ? <><br /><Draft>{fr ? "adresse exacte à ajouter" : "exact address to add"}</Draft></> : null}
           </address>
           {business.phone ? (
-            <p className="mt-3 text-[22px]"><a className="underline underline-offset-4" href={`tel:+1${business.phone.replace(/\D/g, "")}`}>{business.phone}</a></p>
+            <p className="mt-3 text-[18px]"><a className="underline underline-offset-4" href={`tel:+1${business.phone.replace(/\D/g, "")}`}>{business.phone}</a></p>
           ) : isPreview ? <p className="mt-3"><Draft>{fr ? "téléphone de Moncton à ajouter" : "Moncton phone to add"}</Draft></p> : null}
           <div className="mt-8 flex flex-wrap gap-3">
             {business.address ? (
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${business.name}, ${business.address}`)}`} target="_blank" rel="noreferrer" className="pb-button h-14 px-7 text-[18px]">
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${business.name}, ${business.address}`)}`} target="_blank" rel="noreferrer" className="pb-button h-12 px-6 text-[16px]">
                 {fr ? "Itinéraire" : "Directions"}
               </a>
             ) : null}
-            <a href={instagramMessageUrl} target="_blank" rel="noreferrer" className="pb-button h-14 px-7 text-[18px]">{fr ? "Nous écrire" : "Message us"}</a>
+            <a href={instagramMessageUrl} target="_blank" rel="noreferrer" className="pb-button h-12 px-6 text-[16px]">{fr ? "Nous écrire" : "Message us"}</a>
           </div>
         </div>
 
         {showHours ? (
           <div>
-            <p className="flex min-h-8 flex-wrap items-center gap-3 text-[20px]">{status?.label} <Draft>{fr ? "horaires à confirmer" : "hours to confirm"}</Draft></p>
+            <p className="flex min-h-8 flex-wrap items-center gap-3 text-[17px]">{status?.label} <Draft>{fr ? "horaires à confirmer" : "hours to confirm"}</Draft></p>
             <table className="mt-4 w-full text-left">
               <caption className="sr-only">{fr ? "Horaires d’ouverture" : "Opening hours"}</caption>
               <tbody>
@@ -63,7 +63,7 @@ export function Visit() {
                   const hours = business.hours.week[day];
                   const isToday = day === today;
                   return (
-                    <tr key={day} aria-current={isToday ? "date" : undefined} className={`border-b border-pb-deep/25 text-[clamp(16px,4.8vw,19px)] lg:text-[clamp(19px,1.7vw,25px)] ${isToday ? "bg-pb-deep text-white" : ""}`}>
+                    <tr key={day} aria-current={isToday ? "date" : undefined} className={`border-b border-pb-deep/25 text-[16px] lg:text-[17px] ${isToday ? "bg-pb-deep text-white" : ""}`}>
                       <th scope="row" className="px-2.5 py-3 font-normal first-letter:uppercase lg:px-4"><span className="inline-block first-letter:uppercase">{dayName(day, language)}</span></th>
                       <td className="px-2.5 py-3 text-right whitespace-nowrap lg:px-4">{formatRange(hours, language)}</td>
                     </tr>

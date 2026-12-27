@@ -18,20 +18,25 @@ export default function Home() {
   return (
     <LanguageProvider>
       <OrderProvider>
-        <div className="overflow-x-clip">
+        <div id="accueil" className="overflow-x-clip">
           <MotionProvider />
           <Ticker
-            className="h-10 bg-pb-honey text-[17px] text-pb-ink"
+            className="h-9 bg-pb-honey text-[14px] text-pb-ink"
             fr={["Donuts artisanaux", "Café de spécialité", "Boîtes de 6, 12 ou 24", "Moncton, Nouveau-Brunswick"]}
             en={["Handmade donuts", "Specialty coffee", "Boxes of 6, 12 or 24", "Moncton, New Brunswick"]}
           />
           <Header />
           <main>
-            <Hero />
-            <DonutWall />
+            <div className="relative isolate">
+              <Hero />
+              <div className="relative z-10">
+                <div id="damier" aria-hidden="true" className="pb-checker" />
+                <DonutWall />
+              </div>
+            </div>
             <Ticker
               isReversed
-              className="h-16 bg-pb-blue text-[25px] text-white"
+              className="h-12 bg-pb-deep text-[16px] text-white"
               fr={["Petits plaisirs", "Grands bonheurs", "Mariages et anniversaires", "Un mardi au bureau"]}
               en={["Small treats", "Big smiles", "Weddings and birthdays", "A Tuesday at the office"]}
             />

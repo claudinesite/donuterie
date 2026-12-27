@@ -95,25 +95,25 @@ export function BoxBuilder() {
             ) : (
               <form onSubmit={submit}>
                 <fieldset className="min-w-0">
-                  <legend className="mb-3 text-[18px]">{fr ? "Combien de donuts ?" : "How many donuts?"}</legend>
+                  <legend className="mb-3 text-[16px]">{fr ? "Combien de donuts ?" : "How many donuts?"}</legend>
                   <div className="grid grid-cols-3 gap-2.5">
                     {boxSizes.map((option) => (
                       <label key={option} className="flex cursor-pointer flex-col items-center rounded-2xl bg-white px-2 py-4 transition-colors has-checked:bg-pb-deep has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-pb-deep">
                         <input type="radio" name="size" className="sr-only" checked={size === option} onChange={() => chooseSize(option)} />
-                        <span className="pb-display text-[clamp(40px,3.6vw,56px)] leading-[1.1]">{option}</span>
-                        {showPrices ? <span className="mt-1.5 text-[18px]">{formatPrice(business.prices.boxes[option], language)}</span> : null}
+                        <span className="pb-display text-[clamp(28px,2.3vw,34px)] leading-[1.1]">{option}</span>
+                        {showPrices ? <span className="mt-1.5 text-[16px]">{formatPrice(business.prices.boxes[option], language)}</span> : null}
                       </label>
                     ))}
                   </div>
                 </fieldset>
 
                 <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-3">
-                  <p aria-live="polite" className="text-[18px]">
+                  <p aria-live="polite" className="text-[16px]">
                     {missing === 0
                       ? fr ? "Boîte pleine, bravo." : "Your box is full."
                       : fr ? `Encore ${missing} ${missing > 1 ? "places" : "place"} à remplir` : `${missing} ${missing > 1 ? "spots" : "spot"} left to fill`}
                   </p>
-                  <button type="button" className="h-11 cursor-pointer text-[17px] text-pb-deep underline underline-offset-4" onClick={missing === 0 ? clear : surprise}>
+                  <button type="button" className="h-11 cursor-pointer text-[16px] text-pb-deep underline underline-offset-4" onClick={missing === 0 ? clear : surprise}>
                     {missing === 0 ? (fr ? "Vider la boîte" : "Empty the box") : (fr ? "Surprends-moi" : "Surprise me")}
                   </button>
                 </div>
@@ -135,7 +135,7 @@ export function BoxBuilder() {
                 </ul>
 
                 <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <label className="text-[17px]">
+                  <label className="text-[16px]">
                     {fr ? "Ton nom" : "Your name"}
                     <input required autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} className="pb-field mt-2" />
                   </label>
@@ -148,12 +148,12 @@ export function BoxBuilder() {
                   />
                 </div>
 
-                <button type="submit" disabled={missing > 0} className="pb-button mt-7 h-16 w-full px-6 text-[20px]">
+                <button type="submit" disabled={missing > 0} className="pb-button mt-7 h-14 w-full px-6 text-[17px]">
                   {missing > 0
                     ? fr ? `Ajoute encore ${missing} donut${missing > 1 ? "s" : ""}` : `Add ${missing} more donut${missing > 1 ? "s" : ""}`
                     : `${fr ? "Commander ma boîte" : "Order my box"}${showPrices ? `, ${formatPrice(business.prices.boxes[size], language)}` : ""}`}
                 </button>
-                <p className="mt-3 text-[16px] leading-[1.45]">
+                <p className="mt-3 text-[15px] leading-[1.45]">
                   {fr ? "Rien n’est débité ici : on te confirme la commande par message." : "Nothing is charged here: we confirm your order by message."}
                 </p>
               </form>

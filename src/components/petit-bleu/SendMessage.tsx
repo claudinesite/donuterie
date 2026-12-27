@@ -27,10 +27,10 @@ export function MessageReady({ message, isCopied, onEdit }: { message: string; i
 
   return (
     <div role="status" className="text-pb-ink">
-      <p className="pb-display text-[clamp(36px,3.2vw,50px)] leading-[1.15] text-pb-deep">
+      <p className="pb-display text-[clamp(26px,2.1vw,32px)] leading-[1.15] text-pb-deep">
         {fr ? "Plus qu’à l’envoyer" : "Ready to send"}
       </p>
-      <p className="mt-3 text-[18px] leading-[1.5]">
+      <p className="mt-3 text-[16px] leading-[1.5]">
         {byEmail
           ? fr ? "Ton courriel est prêt dans ta messagerie. Envoie-le et on te confirme." : "Your email is ready. Send it and we’ll confirm."
           : isCopied
@@ -40,9 +40,9 @@ export function MessageReady({ message, isCopied, onEdit }: { message: string; i
       <textarea readOnly rows={8} value={message} aria-label={fr ? "Ton message" : "Your message"} className="pb-field mt-4 h-auto resize-none py-3 text-[16px] leading-[1.45]" />
       <div className="mt-4 flex flex-wrap gap-3">
         {byEmail ? null : (
-          <a href={instagramMessageUrl} target="_blank" rel="noreferrer" className="pb-button h-14 px-7 text-[18px]">{fr ? "Ouvrir Instagram" : "Open Instagram"}</a>
+          <a href={instagramMessageUrl} target="_blank" rel="noreferrer" className="pb-button h-12 px-6 text-[16px]">{fr ? "Ouvrir Instagram" : "Open Instagram"}</a>
         )}
-        <button type="button" className="h-14 cursor-pointer px-3 text-[17px] underline underline-offset-4" onClick={onEdit}>{fr ? "Modifier" : "Edit"}</button>
+        <button type="button" className="h-14 cursor-pointer px-3 text-[16px] underline underline-offset-4" onClick={onEdit}>{fr ? "Modifier" : "Edit"}</button>
       </div>
     </div>
   );
