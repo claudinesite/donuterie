@@ -17,28 +17,15 @@ const dazzle = localFont({
   display: "swap",
 });
 
-const inter = localFont({
-  src: "./fonts/inter-latin.woff2",
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = localFont({
-  src: "./fonts/jetbrains-mono-latin.woff2",
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
-
-const caveat = localFont({
-  src: "./fonts/caveat-latin.woff2",
-  variable: "--font-caveat",
-  display: "swap",
-});
+const title = "Le Petit Bleu, donuts artisanaux à Moncton";
+const description =
+  "Dix donuts artisanaux et du café de spécialité à Moncton. Compose ta boîte de 6, 12 ou 24 et passe la chercher.";
 
 export const metadata: Metadata = {
-  title: "Le Petit Bleu — Donuterie artisanale à Moncton",
-  description:
-    "Des donuts artisanaux et des cafés de spécialité chez Le Petit Bleu.",
+  metadataBase: new URL("https://lepetitbleu.vercel.app"),
+  title,
+  description,
+  openGraph: { title, description, locale: "fr_CA", type: "website", images: ["/petit-bleu/partage.jpg"] },
 };
 
 export default function RootLayout({
@@ -49,9 +36,9 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${cottorway.variable} ${dazzle.variable} ${inter.variable} ${jetbrainsMono.variable} ${caveat.variable} h-full antialiased`}
+      className={`${cottorway.variable} ${dazzle.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#102F35]">
+      <body className="min-h-full flex flex-col bg-white">
         {children}
       </body>
     </html>
