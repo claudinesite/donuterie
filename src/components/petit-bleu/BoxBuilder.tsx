@@ -52,9 +52,9 @@ export function BoxBuilder() {
   };
 
   return (
-    <section id="boite" className="scroll-mt-16 overflow-hidden bg-pb-sky py-[clamp(72px,8vw,130px)] text-pb-ink">
-      <div className="px-5 lg:px-10">
-        <Title className="text-pb-deep" outline={fr ? "Compose" : "Fill"} hand={fr ? "ta boîte" : "your box"} />
+    <section id="boite" className="pb-section scroll-mt-16 overflow-hidden bg-pb-sky text-pb-ink">
+      <div className="pb-wrap">
+        <Title className="text-pb-deep" first={fr ? "Compose" : "Fill"} second={fr ? "ta boîte" : "your box"} />
 
         <div className="mt-8 grid grid-cols-1 gap-12 lg:mt-4 lg:grid-cols-[1.25fr_1fr] lg:gap-[5vw]">
           <div className="lg:sticky lg:top-24 lg:self-start">
@@ -100,7 +100,7 @@ export function BoxBuilder() {
                     {boxSizes.map((option) => (
                       <label key={option} className="flex cursor-pointer flex-col items-center rounded-2xl bg-white px-2 py-4 transition-colors has-checked:bg-pb-deep has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-pb-deep">
                         <input type="radio" name="size" className="sr-only" checked={size === option} onChange={() => chooseSize(option)} />
-                        <span className="text-[clamp(36px,3.4vw,50px)] leading-none">{option}</span>
+                        <span className="pb-display text-[clamp(40px,3.6vw,56px)] leading-[1.1]">{option}</span>
                         {showPrices ? <span className="mt-1.5 text-[18px]">{formatPrice(business.prices.boxes[option], language)}</span> : null}
                       </label>
                     ))}

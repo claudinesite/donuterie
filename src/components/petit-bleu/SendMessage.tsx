@@ -27,7 +27,7 @@ export function MessageReady({ message, isCopied, onEdit }: { message: string; i
 
   return (
     <div role="status" className="text-pb-ink">
-      <p className="pb-hand text-[clamp(36px,3.2vw,50px)] leading-none text-pb-deep">
+      <p className="pb-display text-[clamp(36px,3.2vw,50px)] leading-[1.15] text-pb-deep">
         {fr ? "Plus qu’à l’envoyer" : "Ready to send"}
       </p>
       <p className="mt-3 text-[18px] leading-[1.5]">

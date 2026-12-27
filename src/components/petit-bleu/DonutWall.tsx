@@ -45,7 +45,7 @@ function Tile({ donut }: { donut: Donut }) {
   };
 
   return (
-    <li className={`group relative flex flex-col px-4 pt-6 pb-5 text-pb-ink sm:px-6 lg:px-[clamp(14px,1.5vw,28px)] lg:pt-9 lg:pb-7 ${donut.tile}`}>
+    <li className={`group relative flex flex-col rounded-[22px] px-3.5 pt-5 pb-4 text-pb-ink sm:px-6 lg:rounded-[28px] lg:px-5 lg:pt-7 lg:pb-5 lg:nth-[5n+2]:translate-y-12 lg:nth-[5n+4]:translate-y-12 ${donut.tile}`}>
       <div data-donut className="mx-auto w-[min(100%,340px)] will-change-transform">
         <Image
           src={donutImage(donut.id)}
@@ -56,8 +56,8 @@ function Tile({ donut }: { donut: Donut }) {
           className="h-auto w-full drop-shadow-[0_22px_16px_rgba(70,30,0,.28)] transition-transform duration-500 ease-[cubic-bezier(.3,1.5,.5,1)] group-hover:-translate-y-2 group-hover:scale-[1.07]"
         />
       </div>
-      <h3 className="mt-2 text-[clamp(23px,2vw,31px)] leading-[1.1]">{name}</h3>
-      <p className="mt-2.5 text-[16px] leading-[1.35] lg:text-[17px]">{donut.description[language]}</p>
+      <h3 className="pb-display mt-3 text-[clamp(27px,2.3vw,36px)] leading-[1.15]">{name}</h3>
+      <p className="mt-1.5 text-[16px] leading-[1.45]">{donut.description[language]}</p>
       {donut.nuts ? (
         <p className="mt-1.5 text-[15px] leading-[1.35] underline decoration-1 underline-offset-4">{fr ? "Contient des fruits à coque" : "Contains tree nuts"}</p>
       ) : null}
@@ -108,10 +108,10 @@ export function DonutWall() {
   }, { scope: ref });
 
   return (
-    <section ref={ref} id="donuts" className="scroll-mt-16 bg-white pt-[clamp(150px,17vw,260px)] text-pb-ink">
-      <div className="grid gap-x-16 gap-y-5 px-5 pb-10 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:px-10 lg:pb-14">
-        <Title className="text-pb-deep" outline={fr ? "Dix donuts," : "Ten donuts,"} hand={fr ? "zéro raison de choisir" : "no reason to choose"} />
-        <div className="max-w-[46ch] text-[19px] leading-[1.5]">
+    <section ref={ref} id="donuts" className="scroll-mt-16 bg-white pb-section text-pb-ink">
+      <div className="pb-wrap flex flex-col gap-x-16 gap-y-6 pb-12 lg:flex-row lg:items-start lg:justify-between lg:pb-20">
+        <Title className="text-pb-deep lg:shrink-0" first={fr ? "Dix donuts," : "Ten donuts,"} second={fr ? "zéro raison de choisir" : "no reason to choose"} />
+        <div className="max-w-[32ch] text-[19px] leading-[1.6] lg:pt-4">
           <p>
             {fr
               ? "Ajoute tes préférés, ils tombent directement dans ta boîte de 6, 12 ou 24."
@@ -120,10 +120,10 @@ export function DonutWall() {
           {showPrices ? <p className="mt-2"><Draft>{fr ? "prix à confirmer" : "prices to confirm"}</Draft></p> : null}
         </div>
       </div>
-      <ul className="grid grid-cols-2 lg:grid-cols-5">
+      <ul className="pb-wrap grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-5 lg:gap-x-5 lg:gap-y-6">
         {donuts.map((donut) => <Tile key={donut.id} donut={donut} />)}
       </ul>
-      <p className="px-5 py-7 text-[17px] leading-[1.5] lg:px-10">
+      <p className="pb-wrap pt-10 text-[17px] leading-[1.6] lg:pt-28">
         {fr
           ? "Une allergie ? Écris-nous avant de commander pour connaître les ingrédients exacts."
           : "Any allergies? Message us before ordering to check the exact ingredients."}

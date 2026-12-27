@@ -2,18 +2,17 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const cottorway = localFont({
-  src: [
-    { path: "./fonts/cottorway-regular.otf", weight: "400", style: "normal" },
-    { path: "./fonts/cottorway-bold.otf", weight: "700", style: "normal" },
-  ],
-  variable: "--font-cottorway",
+const anton = localFont({
+  src: "./fonts/anton-latin.woff2",
+  variable: "--font-anton",
+  weight: "400",
   display: "swap",
 });
 
-const dazzle = localFont({
-  src: "./fonts/dazzle-bold.otf",
-  variable: "--font-dazzle",
+const dmSans = localFont({
+  src: "./fonts/dm-sans-latin.woff2",
+  variable: "--font-dm-sans",
+  weight: "100 1000",
   display: "swap",
 });
 
@@ -43,7 +42,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${cottorway.variable} ${dazzle.variable} ${caveat.variable} h-full antialiased`}
+      className={`${anton.variable} ${dmSans.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white">
         {children}

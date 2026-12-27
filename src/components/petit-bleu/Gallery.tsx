@@ -31,17 +31,17 @@ export function Gallery() {
   }, { scope: ref });
 
   return (
-    <section ref={ref} className="bg-white text-pb-ink">
-      <div className="flex flex-col gap-6 px-5 pt-20 pb-10 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:pt-28 lg:pb-14">
-        <Title className="text-pb-deep" outline={fr ? "Les prochains" : "The next ones"} hand={fr ? "sortent ici" : "land here"} />
-        <p className="max-w-[34ch] text-[19px] leading-[1.5]">
+    <section ref={ref} className="pb-section bg-white text-pb-ink">
+      <div className="pb-wrap flex flex-col gap-6 pb-12 lg:flex-row lg:items-start lg:justify-between lg:pb-20">
+        <Title className="text-pb-deep" first={fr ? "Les prochains" : "The next ones"} second={fr ? "sortent ici" : "land here"} />
+        <p className="max-w-[34ch] text-[19px] leading-[1.6] lg:pt-4">
           {fr ? "Nouvelles saveurs et fournées du jour, d’abord sur Instagram : " : "New flavours and today’s batch, first on Instagram: "}
           <a href={instagramUrl} target="_blank" rel="noreferrer" className="text-pb-deep underline underline-offset-4">@{business.instagram}</a>
         </p>
       </div>
-      <div className="grid grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+      <div className="pb-wrap grid grid-cols-2 gap-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-5">
         {photos.map((photo) => (
-          <div key={photo.src} className="relative aspect-[3/4] overflow-hidden lg:aspect-auto lg:h-[min(46vw,680px)]">
+          <div key={photo.src} className="relative aspect-[3/4] overflow-hidden rounded-[22px] lg:aspect-auto lg:h-[min(40vw,560px)] lg:rounded-[28px]">
             <Image data-photo src={`/petit-bleu/${photo.src}.webp`} alt={photo[language]} fill sizes="(max-width: 1023px) 50vw, 36vw" className="object-cover object-[50%_72%] will-change-transform" />
           </div>
         ))}

@@ -16,9 +16,9 @@ function DrinkList({ title, drinks }: { title: string; drinks: readonly Drink[] 
       <h3 className="text-[19px] text-pb-honey">{title}</h3>
       <ul className="mt-2">
         {drinks.map((drink) => (
-          <li key={drink.name.fr} className="flex items-baseline justify-between gap-5 border-b border-white/25 py-3.5">
+          <li key={drink.name.fr} className="flex items-baseline justify-between gap-5 border-b border-white/25 py-4">
             <div>
-              <p className="text-[clamp(21px,1.7vw,26px)] leading-[1.15]">{drink.name[language]}</p>
+              <p className="pb-display text-[clamp(23px,1.8vw,28px)] leading-[1.2]">{drink.name[language]}</p>
               <p className="mt-1 text-[16px] leading-snug text-white/85">{drink.note[language]}</p>
             </div>
             {showPrices ? <p className="shrink-0 text-[19px]">{formatPrice(drink.price, language)}</p> : null}
@@ -43,10 +43,10 @@ export function Coffee() {
           className="object-cover"
         />
       </div>
-      <div className="px-5 py-16 lg:px-[5vw] lg:py-28">
-        <Title outline={fr ? "Le café" : "Coffee"} hand={fr ? "qui va avec" : "to go with it"} />
+      <div className="px-5 py-20 lg:px-[6vw] lg:py-40">
+        <Title first={fr ? "Le café" : "Coffee"} second={fr ? "qui va avec" : "to go with it"} />
         {showPrices ? <p className="mt-5"><Draft>{fr ? "carte et prix à confirmer" : "menu and prices to confirm"}</Draft></p> : null}
-        <div className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+        <div className="mt-12 grid gap-x-16 gap-y-10 sm:grid-cols-2">
           <DrinkList title={fr ? "Cafés" : "Coffee"} drinks={coffees} />
           <DrinkList title={fr ? "Lattes et thés" : "Lattes and teas"} drinks={lattes} />
         </div>

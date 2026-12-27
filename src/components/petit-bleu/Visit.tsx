@@ -33,9 +33,9 @@ export function Visit() {
   return (
     <section ref={ref} id="visite" className="relative scroll-mt-16 bg-pb-sky text-pb-ink">
       <div data-awning aria-hidden="true" className="pb-awning" />
-      <div className={`grid gap-14 px-5 pt-12 pb-24 lg:gap-[6vw] lg:px-10 lg:pt-20 lg:pb-32 ${showHours ? "lg:grid-cols-[1fr_1.1fr]" : ""}`}>
+      <div className={`pb-wrap grid gap-14 pt-16 pb-28 lg:gap-[7vw] lg:pt-28 lg:pb-44 ${showHours ? "lg:grid-cols-[1fr_1.1fr]" : ""}`}>
         <div>
-          <Title className="text-pb-deep" outline={fr ? "Passe" : "Come"} hand={fr ? "nous voir" : "see us"} />
+          <Title className="text-pb-deep" first={fr ? "Passe" : "Come"} second={fr ? "nous voir" : "see us"} />
           <address className="mt-7 text-[clamp(21px,1.8vw,26px)] leading-[1.4] not-italic">
             {business.address ?? (fr ? "Moncton, Nouveau-Brunswick" : "Moncton, New Brunswick")}
             {!business.address && isPreview ? <><br /><Draft>{fr ? "adresse exacte à ajouter" : "exact address to add"}</Draft></> : null}

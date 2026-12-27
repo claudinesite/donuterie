@@ -1,9 +1,9 @@
-/** Titre en deux voix, reprises du site d'origine : contour fin, puis écriture manuscrite. */
-export function Title({ outline, hand, className = "" }: { outline: string; hand: string; className?: string }) {
+/** Titre sur deux lignes, en Anton : haut, étroit, plein. */
+export function Title({ first, second, className = "" }: { first: string; second: string; className?: string }) {
   return (
-    <h2 className={`pb-title ${className}`}>
-      <span className="pb-outline block">{outline.toUpperCase()}</span>{" "}
-      <span className="pb-hand block">{hand}</span>
+    <h2 className={`pb-display pb-title ${className}`}>
+      <span className="block">{first}</span>{" "}
+      <span className="block">{second}</span>
     </h2>
   );
 }

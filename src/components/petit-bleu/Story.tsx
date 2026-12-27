@@ -23,9 +23,9 @@ export function Story() {
 
   return (
     <section ref={ref} id="histoire" className="relative overflow-hidden bg-pb-blue text-white">
-      <div className="grid items-center lg:h-[min(100svh,900px)] lg:grid-cols-[1.35fr_1fr]">
-        <div className="relative z-10 px-5 pt-20 lg:py-20 lg:pr-0 lg:pl-10">
-          <Title outline={fr ? "Petits plaisirs," : "Small treats,"} hand={fr ? "grands bonheurs" : "big smiles"} className="pb-title-large" />
+      <div className="pb-wrap grid items-center lg:h-[min(110svh,980px)] lg:grid-cols-[1.35fr_1fr]">
+        <div className="relative z-10 pt-24 lg:py-20">
+          <Title first={fr ? "Petits plaisirs," : "Small treats,"} second={fr ? "grands bonheurs" : "big smiles"} className="pb-title-large" />
           <p className="mt-8 max-w-[40ch] text-[24px] leading-[1.4]">
             {fr
               ? "C’est écrit sur nos boîtes, et c’est toute l’idée : une pâte moelleuse, un glaçage généreux et une journée ordinaire qui devient meilleure."

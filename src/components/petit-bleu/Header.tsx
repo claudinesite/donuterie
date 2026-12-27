@@ -45,7 +45,7 @@ export function Header() {
     if (!header || !hero) return;
     const updateTone = () => {
       const isPastHero = hero.getBoundingClientRect().bottom <= header.offsetHeight;
-      header.dataset.tone = isPastHero ? "white" : window.scrollY > 0 ? "blue" : "clear";
+      header.dataset.tone = isPastHero ? "white" : header.getBoundingClientRect().top <= 0 && window.scrollY > (header.previousElementSibling?.clientHeight ?? 0) ? "blue" : "clear";
     };
     updateTone();
     window.addEventListener("scroll", updateTone, { passive: true });
@@ -77,8 +77,8 @@ export function Header() {
 
   return (
     <>
-      <header ref={headerRef} data-tone="clear" data-open={isOpen ? "" : undefined} className="pb-header fixed inset-x-0 top-0 z-50">
-        <div className="flex h-[72px] items-center gap-2 px-5 lg:px-10">
+      <header ref={headerRef} data-tone="clear" data-open={isOpen ? "" : undefined} className="pb-header sticky top-0 z-50 -mb-[72px]">
+        <div className="pb-wrap flex h-[72px] items-center gap-2">
           <a
             href="#accueil"
             aria-label={language === "fr" ? "Le Petit Bleu, retour en haut" : "Le Petit Bleu, back to top"}
@@ -124,7 +124,7 @@ export function Header() {
           <ul>
             {links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="block py-2 pb-hand text-[clamp(44px,13vw,72px)] leading-none" onClick={() => setIsOpen(false)}>
+                <a href={link.href} className="block pb-display py-1.5 text-[clamp(48px,15vw,84px)] leading-[1.12]" onClick={() => setIsOpen(false)}>
                   {link[language]}
                 </a>
               </li>

@@ -50,9 +50,9 @@ export function Events() {
           className="object-cover object-[78%_60%] lg:object-[100%_70%]"
         />
       </div>
-      <div className="relative lg:flex lg:min-h-[860px] lg:items-center lg:px-10 lg:py-20">
-        <div className="bg-white px-5 py-14 text-pb-ink lg:w-[min(600px,46vw)] lg:rounded-[32px] lg:p-12">
-          <Title className="pb-title-small text-pb-deep" outline={fr ? "Des donuts" : "Donuts"} hand={fr ? "pour les grands jours" : "for the big days"} />
+      <div className="relative lg:flex lg:min-h-[860px] lg:items-center lg:px-[max(56px,calc(50vw-660px))] lg:py-28">
+        <div className="bg-white px-5 py-14 text-pb-ink lg:w-[min(600px,46vw)] lg:rounded-[32px] lg:p-14">
+          <Title className="pb-title-small text-pb-deep" first={fr ? "Des donuts" : "Donuts"} second={fr ? "pour les grands jours" : "for the big days"} />
           {ready ? (
             <div className="mt-8"><MessageReady {...ready} onEdit={() => setReady(null)} /></div>
           ) : (

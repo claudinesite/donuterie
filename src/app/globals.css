@@ -7,8 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-cottorway), system-ui, sans-serif;
-  --font-heading: var(--font-dazzle), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -147,35 +146,66 @@
     outline: 3px solid currentColor;
     outline-offset: 3px;
   }
-
-  /* Dazzle n'existe qu'en gras : pas de faux gras par-dessus. */
-  .font-heading {
-    font-weight: 400;
-    font-synthesis: none;
-  }
 }
 
 @layer components {
-  .pb-title {
-    font-family: var(--font-dazzle), system-ui, sans-serif;
-    font-size: clamp(41px, 5.2vw, 84px);
+  .pb-wrap {
+    width: min(100% - 40px, 1320px);
+    margin-inline: auto;
+  }
+
+  .pb-section { padding-block: clamp(92px, 11vw, 176px); }
+
+  .pb-display {
+    font-family: var(--font-anton), Impact, sans-serif;
     font-weight: 400;
-    line-height: 1.12;
+    font-synthesis: none;
+    letter-spacing: 0.004em;
+    text-transform: uppercase;
   }
 
-  .pb-title .pb-hand {
-    margin-top: 0.04em;
-    font-size: 1.12em;
-    line-height: 1;
+  .pb-title {
+    font-size: clamp(52px, 7vw, 112px);
+    line-height: 1.18;
+    text-wrap: balance;
   }
 
-  .pb-title-large { font-size: clamp(41px, 7vw, 116px); }
-  .pb-title-small { font-size: clamp(38px, 3.9vw, 62px); }
+  .pb-title-large { font-size: clamp(56px, 7.2vw, 112px); }
+  .pb-title-small { font-size: clamp(46px, 4.7vw, 76px); }
 
   .pb-outline {
-    font-family: var(--font-dazzle), system-ui, sans-serif;
     -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: clamp(1.4px, 0.024em, 2px) currentColor;
+    -webkit-text-stroke: clamp(1.6px, 0.028em, 2.2px) currentColor;
+  }
+
+  /* ---------- Bande défilante et damier ---------- */
+  .pb-ticker {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .pb-ticker-track {
+    display: flex;
+    flex-shrink: 0;
+    animation: pb-ticker 60s linear infinite;
+    will-change: transform;
+  }
+
+  .pb-ticker:hover .pb-ticker-track { animation-play-state: paused; }
+
+  .pb-ring {
+    width: 0.62em;
+    height: 0.62em;
+    margin-inline: 1.5em;
+    border: 0.19em solid currentColor;
+    border-radius: 50%;
+  }
+
+  .pb-checker {
+    --square: 14px;
+    height: calc(var(--square) * 2);
+    background: repeating-conic-gradient(#fff 0 25%, #0e98a3 0 50%) 50% 0 / calc(var(--square) * 2) calc(var(--square) * 2);
   }
 
   .pb-hand {
@@ -196,7 +226,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 999px;
-    font-weight: 400;
+    font-weight: 600;
     white-space: nowrap;
     transition: background-color 0.2s, color 0.2s, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
@@ -234,7 +264,7 @@
   /* ---------- Hero : le donut suspendu est le O de DONUTS ---------- */
   .pb-hero {
     display: flex;
-    min-height: 100svh;
+    min-height: calc(100svh - 68px);
     flex-direction: column;
     justify-content: space-between;
     background-image:
@@ -243,10 +273,10 @@
   }
 
   .pb-hero-word {
-    --word: min(21.6vw, 50svh);
-    margin-top: clamp(96px, 23svh, 260px);
+    --word: min(27.4vw, 43svh, 560px);
+    margin-top: clamp(100px, 15svh, 180px);
     font-size: var(--word);
-    -webkit-text-stroke-width: clamp(2px, 0.014em, 4.5px);
+    letter-spacing: 0;
     line-height: 0.86;
     text-align: center;
     white-space: nowrap;
@@ -256,8 +286,8 @@
   .pb-hero-o {
     position: relative;
     display: inline-block;
-    width: 1em;
-    height: 0.85em;
+    width: 1.06em;
+    height: 0.859em;
     vertical-align: baseline;
   }
 
@@ -265,10 +295,10 @@
   .pb-swing-anchor {
     position: absolute;
     left: 50%;
-    bottom: calc(0.425em - 0.498em);
-    width: 1.55em;
-    height: 2.658em;
-    margin-left: -0.772em;
+    bottom: calc(0.43em - 0.479em);
+    width: 1.49em;
+    height: 2.555em;
+    margin-left: -0.742em;
   }
 
   .pb-swing {
@@ -296,26 +326,26 @@
     display: grid;
     position: relative;
     gap: 20px;
-    padding: 40px 20px 36px;
+    padding-block: 44px 40px;
   }
 
   @media (min-width: 1024px) {
     .pb-hero-foot {
       grid-template-columns: 1fr 1fr;
       align-items: start;
-      padding: 24px 40px 40px;
+      padding-block: 32px 44px;
     }
   }
 
   @media (max-aspect-ratio: 1/1) {
     .pb-hero-word {
-      --word: min(51vw, 26svh);
-      margin-top: clamp(104px, 15svh, 220px);
+      --word: min(56vw, 26svh);
+      margin-top: clamp(104px, 14svh, 200px);
     }
 
     .pb-hero-first,
     .pb-hero-second { display: block; }
-    .pb-hero-second { font-size: 0.655em; line-height: 0.98; margin-top: 0.1em; }
+    .pb-hero-second { font-size: 0.85em; margin-top: 0.09em; }
   }
 
   /* ---------- La boîte ---------- */
@@ -416,12 +446,24 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .pb-wrap { width: min(100% - 112px, 1320px); }
+  .pb-checker { --square: 24px; }
+  .pb-hero { min-height: calc(100svh - 88px); }
+}
+
+@keyframes pb-ticker {
+  to { transform: translateX(-50%); }
+}
+
 @keyframes pb-drop {
   from { opacity: 0; transform: translateY(-90px) scale(1.5) rotate(-40deg); }
   40% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pb-ticker-track { animation: none !important; }
+
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

@@ -2,7 +2,6 @@
 
 import { showHours } from "./business";
 import { Draft } from "./Draft";
-import { Drip } from "./Drip";
 import { openingStatus } from "./format";
 import { useLanguage } from "./LanguageProvider";
 import { SwingingDonut } from "./SwingingDonut";
@@ -20,19 +19,19 @@ export function Hero() {
         <h1 className="sr-only">
           {fr ? "Le Petit Bleu, donuts artisanaux à Moncton" : "Le Petit Bleu, handmade donuts in Moncton"}
         </h1>
-        <div aria-hidden="true" className="pb-hero-word pb-outline">
+        <div aria-hidden="true" className="pb-hero-word pb-display">
           <span className="pb-hero-first">
             D<span className="pb-hero-o"><SwingingDonut alt="" /></span>
           </span>
           <span className="pb-hero-second">NUTS</span>
         </div>
 
-        <div className="pb-hero-foot">
-          <p className="pb-hand text-[clamp(38px,4.6vw,72px)] leading-none text-balance">
-            {fr ? "Artisanaux, faits à Moncton" : "Handmade in Moncton"}
+        <div className="pb-hero-foot pb-wrap">
+          <p className="pb-display pb-outline text-[clamp(44px,5vw,80px)] leading-[1.24]">
+            {fr ? <>Artisanaux,<br />faits à Moncton</> : <>Handmade<br />in Moncton</>}
           </p>
           <div className="lg:justify-self-end">
-            <p className="max-w-[36ch] text-[24px] leading-[1.35]">
+            <p className="max-w-[34ch] text-[24px] leading-[1.4]">
               {fr
                 ? "Pâte moelleuse, glaçage généreux, café de spécialité. Compose ta boîte, on s’occupe du reste."
                 : "Fluffy dough, generous glaze, specialty coffee. Fill your box and we’ll do the rest."}
@@ -52,7 +51,7 @@ export function Hero() {
           </div>
         </div>
       </section>
-      <Drip className="z-20 text-pb-blue" />
+      <div aria-hidden="true" className="pb-checker" />
     </>
   );
 }

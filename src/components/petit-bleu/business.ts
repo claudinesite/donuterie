@@ -43,7 +43,7 @@ export const business = {
   },
 } as const;
 
-export const isPreview = process.env.NODE_ENV !== "production";
+export const isPreview = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_PREVIEW === "1";
 export const showPrices = business.prices.confirmed || isPreview;
 export const showHours = business.hours.confirmed || isPreview;
 
