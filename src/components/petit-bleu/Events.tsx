@@ -3,9 +3,11 @@
 import Image from "next/image";
 import { type FormEvent, useState } from "react";
 
-import { display, formatDate, shopClock } from "./format";
+import { DateField } from "./DateField";
+import { formatDate, shopClock } from "./format";
 import { useLanguage } from "./LanguageProvider";
 import { MessageReady, prepareMessage } from "./SendMessage";
+import { Title } from "./Title";
 import { useNow } from "./useNow";
 
 const occasions = {
@@ -17,6 +19,7 @@ export function Events() {
   const { language } = useLanguage();
   const fr = language === "fr";
   const now = useNow();
+  const [date, setDate] = useState("");
   const [ready, setReady] = useState<{ message: string; isCopied: boolean } | null>(null);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -27,7 +30,7 @@ export function Events() {
       fr ? "Bonjour ! J’aimerais des donuts pour un événement." : "Hi! I’d like donuts for an event.",
       "",
       `${fr ? "Occasion" : "Occasion"} : ${field("occasion")}`,
-      `Date : ${formatDate(field("date"), language)}`,
+      `Date : ${formatDate(date, language)}`,
       `${fr ? "Invités" : "Guests"} : ${field("guests")}`,
       `${fr ? "Nom" : "Name"} : ${field("name")}`,
       ...(field("details") ? ["", field("details")] : []),
@@ -49,9 +52,7 @@ export function Events() {
       </div>
       <div className="relative lg:flex lg:min-h-[860px] lg:items-center lg:px-10 lg:py-20">
         <div className="bg-white px-5 py-14 text-pb-ink lg:w-[min(600px,46vw)] lg:rounded-[32px] lg:p-12">
-          <h2 className="font-heading text-[clamp(40px,4.3vw,68px)] leading-[1.03] text-pb-deep">
-            {display(fr ? "Des donuts pour les grands jours" : "Donuts for the big days")}
-          </h2>
+          <Title className="pb-title-small text-pb-deep" outline={fr ? "Des donuts" : "Donuts"} hand={fr ? "pour les grands jours" : "for the big days"} />
           {ready ? (
             <div className="mt-8"><MessageReady {...ready} onEdit={() => setReady(null)} /></div>
           ) : (
@@ -62,25 +63,22 @@ export function Events() {
                   : "Custom boxes for big days, or for a Tuesday at the office that deserves better. Tell us the basics and we’ll reply with a price."}
               </p>
               <form onSubmit={submit} className="mt-7 grid gap-4 sm:grid-cols-2">
-                <label className="text-[17px] font-bold">
+                <label className="text-[17px]">
                   {fr ? "Occasion" : "Occasion"}
                   <select name="occasion" className="pb-field mt-2">
                     {occasions[language].map((occasion) => <option key={occasion}>{occasion}</option>)}
                   </select>
                 </label>
-                <label className="text-[17px] font-bold">
+                <label className="text-[17px]">
                   {fr ? "Nombre d’invités" : "Number of guests"}
                   <input required name="guests" type="number" min={1} inputMode="numeric" className="pb-field mt-2" />
                 </label>
-                <label className="text-[17px] font-bold">
-                  Date
-                  <input required name="date" type="date" min={now ? shopClock(now).iso : undefined} className="pb-field mt-2" />
-                </label>
-                <label className="text-[17px] font-bold">
+                <DateField label="Date" value={date} min={now ? shopClock(now).iso : undefined} onChange={setDate} />
+                <label className="text-[17px]">
                   {fr ? "Ton nom" : "Your name"}
                   <input required name="name" autoComplete="name" className="pb-field mt-2" />
                 </label>
-                <label className="text-[17px] font-bold sm:col-span-2">
+                <label className="text-[17px] sm:col-span-2">
                   {fr ? "Une envie, une allergie ? (facultatif)" : "Any wishes or allergies? (optional)"}
                   <textarea name="details" rows={2} className="pb-field mt-2 h-auto py-3" />
                 </label>

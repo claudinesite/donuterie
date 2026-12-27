@@ -158,10 +158,35 @@
 @layer components {
   .pb-title {
     font-family: var(--font-dazzle), system-ui, sans-serif;
-    font-size: clamp(44px, 6.1vw, 100px);
-    line-height: 1;
-    text-wrap: balance;
+    font-size: clamp(41px, 5.2vw, 84px);
+    font-weight: 400;
+    line-height: 1.12;
   }
+
+  .pb-title .pb-hand {
+    margin-top: 0.04em;
+    font-size: 1.12em;
+    line-height: 1;
+  }
+
+  .pb-title-large { font-size: clamp(41px, 7vw, 116px); }
+  .pb-title-small { font-size: clamp(38px, 3.9vw, 62px); }
+
+  .pb-outline {
+    font-family: var(--font-dazzle), system-ui, sans-serif;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: clamp(1.4px, 0.024em, 2px) currentColor;
+  }
+
+  .pb-hand {
+    font-family: var(--font-caveat), cursive;
+    font-weight: 400;
+  }
+
+  .pb-header { color: #fff; }
+  .pb-header[data-tone="blue"] { background: #08757f; }
+  .pb-header[data-tone="white"] { background: #fff; color: #07515b; }
+  .pb-header[data-open] { background: #07515b; color: #fff; }
 
   .pb-button,
   .pb-button-ghost {
@@ -171,7 +196,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 999px;
-    font-weight: 700;
+    font-weight: 400;
     white-space: nowrap;
     transition: background-color 0.2s, color 0.2s, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
@@ -190,8 +215,8 @@
     color: #07515b;
   }
 
-  .pb-button-ghost { box-shadow: inset 0 0 0 2px #fff; }
-  .pb-button-ghost:hover { background: #fff; color: #07515b; }
+  .pb-button-ghost { background: #fff; color: #07515b; }
+  .pb-button-ghost:hover { background: #d5f1f3; }
 
   .pb-field {
     display: block;
@@ -212,13 +237,16 @@
     min-height: 100svh;
     flex-direction: column;
     justify-content: space-between;
-    background-image: radial-gradient(ellipse 60% 70% at 38% 40%, rgb(255 255 255 / 0.16), transparent 70%);
+    background-image:
+      linear-gradient(#08757f 72px, transparent 46%),
+      radial-gradient(ellipse 60% 60% at 38% 46%, rgb(255 255 255 / 0.14), transparent 70%);
   }
 
   .pb-hero-word {
     --word: min(21.6vw, 50svh);
     margin-top: clamp(96px, 23svh, 260px);
     font-size: var(--word);
+    -webkit-text-stroke-width: clamp(2px, 0.014em, 4.5px);
     line-height: 0.86;
     text-align: center;
     white-space: nowrap;
@@ -357,17 +385,18 @@
   .pb-box-lid-inside {
     transform: rotateX(180deg);
     background: linear-gradient(#fff 40%, #e3eceb);
-    font-size: clamp(17px, 2.2vw, 33px);
-    line-height: 1.02;
+    color: #07515b;
+    font-size: clamp(25px, 3.2vw, 48px);
+    line-height: 0.95;
   }
 
-  .pb-box-lid-inside > span { transform: scaleY(2.1); }
+  .pb-box-lid-inside > span { transform: scaleY(1.9); }
 
   .pb-box-lid-outside {
     background: #fff;
     box-shadow: 0 24px 40px -10px rgb(5 46 53 / 0.35);
-    font-size: clamp(44px, 7.5vw, 116px);
-    line-height: 0.88;
+    font-size: clamp(60px, 7.6vw, 116px);
+    line-height: 1;
   }
 
   /* ---------- Store de boutique ---------- */

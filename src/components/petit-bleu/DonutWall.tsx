@@ -5,16 +5,18 @@ import { type MouseEvent, useRef } from "react";
 
 import { business, showPrices } from "./business";
 import { Draft } from "./Draft";
-import { display, formatPrice } from "./format";
+import { formatPrice } from "./format";
 import { useLanguage } from "./LanguageProvider";
 import { gsap, useGSAP } from "./motion";
 import { useOrder } from "./OrderProvider";
 import { type Donut, donutImage, donuts } from "./products";
+import { Title } from "./Title";
 
-/** Le donut choisi s'envole vers la barre de commande. */
-function flyToOrderBar(tile: HTMLElement | null) {
+/** Le donut choisi s'envole vers « Ma boîte », dans l'en-tête. */
+function flyToBox(tile: HTMLElement | null) {
   const image = tile?.querySelector("img");
-  if (!image || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const target = document.getElementById("ma-boite")?.getBoundingClientRect();
+  if (!image || !target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const from = image.getBoundingClientRect();
   const clone = image.cloneNode() as HTMLImageElement;
   clone.removeAttribute("srcset");
@@ -23,9 +25,9 @@ function flyToOrderBar(tile: HTMLElement | null) {
   clone.alt = "";
   gsap.set(clone, { position: "fixed", left: from.left, top: from.top, width: from.width, height: from.height });
   document.body.append(clone);
-  gsap.to(clone, { x: window.innerWidth / 2 - from.left - from.width / 2, duration: 0.6, ease: "power1.in" });
+  gsap.to(clone, { x: target.left + target.width / 2 - from.left - from.width / 2, duration: 0.6, ease: "power1.in" });
   gsap.to(clone, {
-    y: window.innerHeight - 48 - from.top - from.height / 2, scale: 0.14, rotation: 200, duration: 0.6, ease: "back.in(1.1)",
+    y: target.top + target.height / 2 - from.top - from.height / 2, scale: 0.14, rotation: 200, duration: 0.6, ease: "back.in(1.1)",
     onComplete: () => clone.remove(),
   });
 }
@@ -38,7 +40,7 @@ function Tile({ donut }: { donut: Donut }) {
   const isFull = picks.length >= 24;
   const name = donut.name[language];
   const addOne = (event: MouseEvent<HTMLButtonElement>) => {
-    flyToOrderBar(event.currentTarget.closest("li"));
+    flyToBox(event.currentTarget.closest("li"));
     add(donut.id);
   };
 
@@ -54,30 +56,30 @@ function Tile({ donut }: { donut: Donut }) {
           className="h-auto w-full drop-shadow-[0_22px_16px_rgba(70,30,0,.28)] transition-transform duration-500 ease-[cubic-bezier(.3,1.5,.5,1)] group-hover:-translate-y-2 group-hover:scale-[1.07]"
         />
       </div>
-      <h3 className="mt-2 font-heading text-[clamp(23px,2.15vw,36px)] leading-none">{display(name)}</h3>
+      <h3 className="mt-2 text-[clamp(23px,2vw,31px)] leading-[1.1]">{name}</h3>
       <p className="mt-2.5 text-[16px] leading-[1.35] lg:text-[17px]">{donut.description[language]}</p>
       {donut.nuts ? (
-        <p className="mt-1.5 text-[15px] leading-[1.35] font-bold">{fr ? "Contient des fruits à coque" : "Contains tree nuts"}</p>
+        <p className="mt-1.5 text-[15px] leading-[1.35] underline decoration-1 underline-offset-4">{fr ? "Contient des fruits à coque" : "Contains tree nuts"}</p>
       ) : null}
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5 pt-5">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-1.5 gap-y-2.5 pt-5">
         {showPrices ? (
-          <p className="text-[20px] font-bold">{formatPrice(business.prices[donut.kind], language)}</p>
+          <p className="text-[20px]">{formatPrice(business.prices[donut.kind], language)}</p>
         ) : null}
         {count === 0 ? (
           <button
             type="button"
             disabled={isFull}
             aria-label={fr ? `Ajouter ${name} à ma boîte` : `Add ${name} to my box`}
-            className="h-11 cursor-pointer rounded-full bg-pb-ink px-5 text-[16px] font-bold text-white transition-colors hover:bg-pb-deep disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-11 cursor-pointer rounded-full bg-pb-ink px-4 text-[16px] lg:px-5 text-white transition-colors hover:bg-pb-deep disabled:cursor-not-allowed disabled:opacity-50"
             onClick={addOne}
           >
             {fr ? "Ajouter" : "Add"}
           </button>
         ) : (
           <div className="flex h-11 items-center rounded-full bg-pb-ink text-white">
-            <button type="button" aria-label={fr ? `Retirer un donut ${name}` : `Remove one ${name}`} className="size-11 cursor-pointer text-[24px] leading-none" onClick={() => remove(donut.id)}>−</button>
-            <span aria-live="polite" className="min-w-5 text-center text-[17px] font-bold">{count}</span>
-            <button type="button" disabled={isFull} aria-label={fr ? `Ajouter un donut ${name}` : `Add one more ${name}`} className="size-11 cursor-pointer text-[24px] leading-none disabled:cursor-not-allowed disabled:opacity-50" onClick={addOne}>+</button>
+            <button type="button" aria-label={fr ? `Retirer un donut ${name}` : `Remove one ${name}`} className="h-11 w-9 cursor-pointer lg:w-11 text-[24px] leading-none" onClick={() => remove(donut.id)}>−</button>
+            <span aria-live="polite" className="min-w-5 text-center text-[17px]">{count}</span>
+            <button type="button" disabled={isFull} aria-label={fr ? `Ajouter un donut ${name}` : `Add one more ${name}`} className="h-11 w-9 cursor-pointer lg:w-11 text-[24px] leading-none disabled:cursor-not-allowed disabled:opacity-50" onClick={addOne}>+</button>
           </div>
         )}
       </div>
@@ -108,7 +110,7 @@ export function DonutWall() {
   return (
     <section ref={ref} id="donuts" className="scroll-mt-16 bg-white pt-[clamp(150px,17vw,260px)] text-pb-ink">
       <div className="grid gap-x-16 gap-y-5 px-5 pb-10 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:px-10 lg:pb-14">
-        <h2 className="pb-title text-pb-deep">{display(fr ? "Dix donuts, zéro raison de choisir" : "Ten donuts, no reason to choose")}</h2>
+        <Title className="text-pb-deep" outline={fr ? "Dix donuts," : "Ten donuts,"} hand={fr ? "zéro raison de choisir" : "no reason to choose"} />
         <div className="max-w-[46ch] text-[19px] leading-[1.5]">
           <p>
             {fr

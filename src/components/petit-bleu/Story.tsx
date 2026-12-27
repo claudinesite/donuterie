@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { useRef } from "react";
 
-import { display } from "./format";
 import { useLanguage } from "./LanguageProvider";
 import { gsap, useGSAP } from "./motion";
+import { Title } from "./Title";
 
 export function Story() {
   const { language } = useLanguage();
@@ -25,10 +25,8 @@ export function Story() {
     <section ref={ref} id="histoire" className="relative overflow-hidden bg-pb-blue text-white">
       <div className="grid items-center lg:h-[min(100svh,900px)] lg:grid-cols-[1.35fr_1fr]">
         <div className="relative z-10 px-5 pt-20 lg:py-20 lg:pr-0 lg:pl-10">
-          <h2 className="font-heading text-[clamp(48px,8.4vw,136px)] leading-[0.92]">
-            {fr ? <>{display("Petits plaisirs,")}<br />{display("grands bonheurs")}</> : <>{display("Small treats,")}<br />{display("big smiles")}</>}
-          </h2>
-          <p className="mt-8 max-w-[40ch] text-[20px] leading-[1.45] font-bold lg:text-[23px]">
+          <Title outline={fr ? "Petits plaisirs," : "Small treats,"} hand={fr ? "grands bonheurs" : "big smiles"} className="pb-title-large" />
+          <p className="mt-8 max-w-[40ch] text-[24px] leading-[1.4]">
             {fr
               ? "C’est écrit sur nos boîtes, et c’est toute l’idée : une pâte moelleuse, un glaçage généreux et une journée ordinaire qui devient meilleure."
               : "That’s the whole idea: fluffy dough, generous glaze, and an ordinary day that suddenly gets better."}

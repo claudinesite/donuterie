@@ -4,11 +4,13 @@ import Image from "next/image";
 import { type FormEvent, useRef, useState } from "react";
 
 import { business, showHours, showPrices } from "./business";
-import { display, formatDate, formatPrice, shopClock, weekdayOf } from "./format";
+import { DateField } from "./DateField";
+import { formatDate, formatPrice, shopClock, weekdayOf } from "./format";
 import { useLanguage } from "./LanguageProvider";
 import { type BoxSize, boxSizes, useOrder } from "./OrderProvider";
 import { donutImage, donuts } from "./products";
 import { MessageReady, prepareMessage } from "./SendMessage";
+import { Title } from "./Title";
 import { useNow } from "./useNow";
 
 const grids: Record<BoxSize, string> = {
@@ -28,7 +30,6 @@ export function BoxBuilder() {
   const [ready, setReady] = useState<{ message: string; isCopied: boolean } | null>(null);
 
   const missing = size - picks.length;
-  const isClosedDay = showHours && date !== "" && !business.hours.week[weekdayOf(date)];
   const tomorrow = now ? shopClock(new Date(now.getTime() + 86_400_000)).iso : undefined;
   const lines = donuts
     .map((donut) => ({ name: donut.name[language], count: picks.filter((id) => id === donut.id).length }))
@@ -36,7 +37,7 @@ export function BoxBuilder() {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if (missing > 0 || isClosedDay) return;
+    if (missing > 0) return;
     const message = [
       fr ? `Bonjour ! J’aimerais commander une boîte de ${size}.` : `Hi! I’d like to order a box of ${size}.`,
       "",
@@ -53,9 +54,9 @@ export function BoxBuilder() {
   return (
     <section id="boite" className="scroll-mt-16 overflow-hidden bg-pb-sky py-[clamp(72px,8vw,130px)] text-pb-ink">
       <div className="px-5 lg:px-10">
-        <h2 className="pb-title max-w-[12ch] leading-[1.14] text-pb-deep">{display(fr ? "Compose ta boîte" : "Fill your box")}</h2>
+        <Title className="text-pb-deep" outline={fr ? "Compose" : "Fill"} hand={fr ? "ta boîte" : "your box"} />
 
-        <div className="mt-8 grid gap-12 lg:mt-4 lg:grid-cols-[1.25fr_1fr] lg:gap-[5vw]">
+        <div className="mt-8 grid grid-cols-1 gap-12 lg:mt-4 lg:grid-cols-[1.25fr_1fr] lg:gap-[5vw]">
           <div className="lg:sticky lg:top-24 lg:self-start">
             <div ref={boxRef} className="pb-box scroll-mt-24" data-closed={ready ? "" : undefined}>
               <div className="pb-box-tray">
@@ -77,42 +78,42 @@ export function BoxBuilder() {
                 })}
               </div>
               <div className="pb-box-lid" aria-hidden="true">
-                <div className="pb-box-lid-inside font-heading">
-                  <span>{display("Chaque jour un petit bleu,")}<br />{display("un grand sourire.")}</span>
+                <div className="pb-box-lid-inside pb-hand">
+                  <span>Chaque jour un petit bleu,<br />un grand sourire.</span>
                 </div>
-                <div className="pb-box-lid-outside font-heading">
-                  <span>{display("Le petit")}<br />{display("bleu")}</span>
+                <div className="pb-box-lid-outside pb-hand">
+                  <span>Le petit bleu</span>
                 </div>
               </div>
               </div>
             </div>
           </div>
 
-          <div className="lg:pt-6">
+          <div className="min-w-0 lg:pt-6">
             {ready ? (
               <MessageReady {...ready} onEdit={() => setReady(null)} />
             ) : (
               <form onSubmit={submit}>
-                <fieldset>
-                  <legend className="mb-3 text-[18px] font-bold">{fr ? "Combien de donuts ?" : "How many donuts?"}</legend>
+                <fieldset className="min-w-0">
+                  <legend className="mb-3 text-[18px]">{fr ? "Combien de donuts ?" : "How many donuts?"}</legend>
                   <div className="grid grid-cols-3 gap-2.5">
                     {boxSizes.map((option) => (
                       <label key={option} className="flex cursor-pointer flex-col items-center rounded-2xl bg-white px-2 py-4 transition-colors has-checked:bg-pb-deep has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-pb-deep">
                         <input type="radio" name="size" className="sr-only" checked={size === option} onChange={() => chooseSize(option)} />
-                        <span className="font-heading text-[clamp(36px,3.6vw,54px)] leading-none">{option}</span>
-                        {showPrices ? <span className="mt-1.5 text-[18px] font-bold">{formatPrice(business.prices.boxes[option], language)}</span> : null}
+                        <span className="text-[clamp(36px,3.4vw,50px)] leading-none">{option}</span>
+                        {showPrices ? <span className="mt-1.5 text-[18px]">{formatPrice(business.prices.boxes[option], language)}</span> : null}
                       </label>
                     ))}
                   </div>
                 </fieldset>
 
-                <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-4">
-                  <p aria-live="polite" className="text-[18px] font-bold">
+                <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-3">
+                  <p aria-live="polite" className="text-[18px]">
                     {missing === 0
                       ? fr ? "Boîte pleine, bravo." : "Your box is full."
                       : fr ? `Encore ${missing} ${missing > 1 ? "places" : "place"} à remplir` : `${missing} ${missing > 1 ? "spots" : "spot"} left to fill`}
                   </p>
-                  <button type="button" className="h-11 cursor-pointer text-[17px] font-bold text-pb-deep underline underline-offset-4" onClick={missing === 0 ? clear : surprise}>
+                  <button type="button" className="h-11 cursor-pointer text-[17px] text-pb-deep underline underline-offset-4" onClick={missing === 0 ? clear : surprise}>
                     {missing === 0 ? (fr ? "Vider la boîte" : "Empty the box") : (fr ? "Surprends-moi" : "Surprise me")}
                   </button>
                 </div>
@@ -133,21 +134,19 @@ export function BoxBuilder() {
                   ))}
                 </ul>
 
-                <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                  <label className="text-[17px] font-bold">
+                <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <label className="text-[17px]">
                     {fr ? "Ton nom" : "Your name"}
                     <input required autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} className="pb-field mt-2" />
                   </label>
-                  <label className="text-[17px] font-bold">
-                    {fr ? "Jour de retrait" : "Pickup day"}
-                    <input required type="date" min={tomorrow} value={date} onChange={(event) => setDate(event.target.value)} aria-describedby={isClosedDay ? "jour-ferme" : undefined} className="pb-field mt-2" />
-                  </label>
+                  <DateField
+                    label={fr ? "Jour de retrait" : "Pickup day"}
+                    value={date}
+                    min={tomorrow}
+                    isClosed={showHours ? (iso) => !business.hours.week[weekdayOf(iso)] : undefined}
+                    onChange={setDate}
+                  />
                 </div>
-                {isClosedDay ? (
-                  <p id="jour-ferme" role="alert" className="mt-3 text-[17px] font-bold text-[#A3262E]">
-                    {fr ? "On est fermés ce jour-là. Choisis un autre jour." : "We’re closed that day. Pick another one."}
-                  </p>
-                ) : null}
 
                 <button type="submit" disabled={missing > 0} className="pb-button mt-7 h-16 w-full px-6 text-[20px]">
                   {missing > 0

@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 import { instagramUrl } from "./business";
-import { display } from "./format";
 import { type Language, useLanguage } from "./LanguageProvider";
+import { useOrder } from "./OrderProvider";
 
 const links = [
   { href: "#donuts", fr: "Donuts", en: "Donuts" },
@@ -20,7 +20,7 @@ function LanguageSwitch({ className = "" }: { className?: string }) {
     <button
       type="button"
       lang={next}
-      className={`h-11 cursor-pointer rounded-full px-3 text-[16px] font-bold underline-offset-4 hover:underline ${className}`}
+      className={`h-11 cursor-pointer rounded-full px-3 text-[16px] underline-offset-4 hover:underline ${className}`}
       onClick={() => setLanguage(next)}
     >
       {next === "en" ? "English" : "Français"}
@@ -31,24 +31,28 @@ function LanguageSwitch({ className = "" }: { className?: string }) {
 export function Header() {
   const { language } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
-  const [isPastHero, setIsPastHero] = useState(false);
-  const [isAtTop, setIsAtTop] = useState(true);
+  const { picks, size } = useOrder();
+  const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
+  /**
+   * Fond opaque dès le premier pixel de défilement, posé directement et sans fondu :
+   * aucun titre ne peut passer à travers l'en-tête, même en défilant très vite.
+   */
   useEffect(() => {
+    const header = headerRef.current;
     const hero = document.getElementById("accueil");
-    if (!hero) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsPastHero(!entry.isIntersecting),
-      { rootMargin: "-72px 0px 0px 0px" },
-    );
-    observer.observe(hero);
-    const updateTop = () => setIsAtTop(window.scrollY < 24);
-    updateTop();
-    window.addEventListener("scroll", updateTop, { passive: true });
+    if (!header || !hero) return;
+    const updateTone = () => {
+      const isPastHero = hero.getBoundingClientRect().bottom <= header.offsetHeight;
+      header.dataset.tone = isPastHero ? "white" : window.scrollY > 0 ? "blue" : "clear";
+    };
+    updateTone();
+    window.addEventListener("scroll", updateTone, { passive: true });
+    window.addEventListener("resize", updateTone);
     return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", updateTop);
+      window.removeEventListener("scroll", updateTone);
+      window.removeEventListener("resize", updateTone);
     };
   }, []);
 
@@ -67,28 +71,27 @@ export function Header() {
     };
   }, [isOpen]);
 
-  const isSolid = isPastHero && !isOpen;
-  const order = language === "fr" ? "Commander" : "Order";
+  const order = picks.length > 0
+    ? `${language === "fr" ? "Ma boîte" : "My box"} ${picks.length}/${size}`
+    : language === "fr" ? "Commander" : "Order";
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${isSolid ? "bg-white text-pb-deep" : `text-white ${isAtTop || isOpen ? "" : "bg-pb-blue"}`}`}
-      >
+      <header ref={headerRef} data-tone="clear" data-open={isOpen ? "" : undefined} className="pb-header fixed inset-x-0 top-0 z-50">
         <div className="flex h-[72px] items-center gap-2 px-5 lg:px-10">
           <a
             href="#accueil"
             aria-label={language === "fr" ? "Le Petit Bleu, retour en haut" : "Le Petit Bleu, back to top"}
-            className="mr-auto font-heading text-[21px] leading-none whitespace-nowrap sm:text-[23px] lg:text-[28px]"
+            className="mr-auto pb-hand text-[27px] leading-none whitespace-nowrap lg:text-[34px]"
             onClick={() => setIsOpen(false)}
           >
-            {display("Le petit bleu")}
+            Le petit bleu
           </a>
           <nav aria-label={language === "fr" ? "Navigation principale" : "Main navigation"} className="hidden lg:block">
             <ul className="flex">
               {links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="flex h-11 items-center px-4 text-[17px] font-bold underline-offset-[6px] hover:underline">
+                  <a href={link.href} className="flex h-11 items-center px-4 text-[17px] underline-offset-[6px] hover:underline">
                     {link[language]}
                   </a>
                 </li>
@@ -96,7 +99,7 @@ export function Header() {
             </ul>
           </nav>
           <LanguageSwitch className="hidden lg:block" />
-          <a href="#boite" className="pb-button h-11 px-4 text-[16px] max-[359px]:hidden sm:px-5" onClick={() => setIsOpen(false)}>{order}</a>
+          <a id="ma-boite" href="#boite" aria-live="polite" className="pb-button h-11 px-4 text-[16px] sm:px-5" onClick={() => setIsOpen(false)}>{order}</a>
           <button
             ref={toggleRef}
             type="button"
@@ -121,15 +124,15 @@ export function Header() {
           <ul>
             {links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="block py-2 font-heading text-[clamp(32px,10.6vw,64px)] leading-none" onClick={() => setIsOpen(false)}>
-                  {display(link[language])}
+                <a href={link.href} className="block py-2 pb-hand text-[clamp(44px,13vw,72px)] leading-none" onClick={() => setIsOpen(false)}>
+                  {link[language]}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
         <div className="mt-10 flex items-center justify-between text-[18px]">
-          <a href={instagramUrl} target="_blank" rel="noreferrer" className="py-2 font-bold underline underline-offset-4">Instagram</a>
+          <a href={instagramUrl} target="_blank" rel="noreferrer" className="py-2 underline underline-offset-4">Instagram</a>
           <LanguageSwitch />
         </div>
       </div>

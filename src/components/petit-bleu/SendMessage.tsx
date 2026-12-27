@@ -1,7 +1,6 @@
 "use client";
 
 import { business, instagramMessageUrl } from "./business";
-import { display } from "./format";
 import { useLanguage } from "./LanguageProvider";
 
 /**
@@ -28,8 +27,8 @@ export function MessageReady({ message, isCopied, onEdit }: { message: string; i
 
   return (
     <div role="status" className="text-pb-ink">
-      <p className="font-heading text-[clamp(26px,2.4vw,36px)] leading-[1.05]">
-        {display(fr ? "Plus qu’à l’envoyer" : "Ready to send")}
+      <p className="pb-hand text-[clamp(36px,3.2vw,50px)] leading-none text-pb-deep">
+        {fr ? "Plus qu’à l’envoyer" : "Ready to send"}
       </p>
       <p className="mt-3 text-[18px] leading-[1.5]">
         {byEmail
@@ -43,7 +42,7 @@ export function MessageReady({ message, isCopied, onEdit }: { message: string; i
         {byEmail ? null : (
           <a href={instagramMessageUrl} target="_blank" rel="noreferrer" className="pb-button h-14 px-7 text-[18px]">{fr ? "Ouvrir Instagram" : "Open Instagram"}</a>
         )}
-        <button type="button" className="h-14 cursor-pointer px-3 text-[17px] font-bold underline underline-offset-4" onClick={onEdit}>{fr ? "Modifier" : "Edit"}</button>
+        <button type="button" className="h-14 cursor-pointer px-3 text-[17px] underline underline-offset-4" onClick={onEdit}>{fr ? "Modifier" : "Edit"}</button>
       </div>
     </div>
   );

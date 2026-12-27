@@ -8,7 +8,7 @@ import { Header } from "@/components/petit-bleu/Header";
 import { Hero } from "@/components/petit-bleu/Hero";
 import { LanguageProvider } from "@/components/petit-bleu/LanguageProvider";
 import { MotionProvider } from "@/components/petit-bleu/MotionProvider";
-import { OrderBar } from "@/components/petit-bleu/OrderBar";
+import { MyBox } from "@/components/petit-bleu/MyBox";
 import { OrderProvider } from "@/components/petit-bleu/OrderProvider";
 import { Story } from "@/components/petit-bleu/Story";
 import { Visit } from "@/components/petit-bleu/Visit";
@@ -29,9 +29,9 @@ export default function Home() {
             <Events />
             <Gallery />
             <Visit />
+            <MyBox />
           </main>
           <Footer />
-          <OrderBar />
         </div>
       </OrderProvider>
     </LanguageProvider>

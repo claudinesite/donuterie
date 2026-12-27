@@ -1,11 +1,6 @@
 import { business, type OpeningHours } from "./business";
 import type { Language } from "./LanguageProvider";
 
-/** Dazzle a un « e » minuscule parfaitement rond, comme un donut : on le garde dans les capitales. */
-export function display(text: string) {
-  return text.toUpperCase().replace(/[EÉÈÊË]/g, (letter) => letter.toLowerCase());
-}
-
 export function formatPrice(value: number, language: Language) {
   const amount = Number.isInteger(value) ? String(value) : value.toFixed(2);
   return language === "fr" ? `${amount.replace(".", ",")}\u00a0$` : `$${amount}`;
@@ -72,6 +67,6 @@ export function openingStatus(date: Date, language: Language) {
 
 export function formatDate(iso: string, language: Language) {
   return new Intl.DateTimeFormat(language === "fr" ? "fr-CA" : "en-CA", {
-    weekday: "long", day: "numeric", month: "long", timeZone: "UTC",
+    weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   }).format(new Date(`${iso}T12:00:00Z`));
 }

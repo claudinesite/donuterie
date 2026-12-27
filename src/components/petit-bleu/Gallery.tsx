@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useRef } from "react";
 
 import { business, instagramUrl } from "./business";
-import { display } from "./format";
 import { useLanguage } from "./LanguageProvider";
 import { gsap, useGSAP } from "./motion";
+import { Title } from "./Title";
 
 const photos = [
   { src: "donut-bleu", fr: "Donut au glaçage bleu et éclats de sucre", en: "Blue glazed donut with sugar flakes" },
@@ -33,10 +33,10 @@ export function Gallery() {
   return (
     <section ref={ref} className="bg-white text-pb-ink">
       <div className="flex flex-col gap-6 px-5 pt-20 pb-10 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:pt-28 lg:pb-14">
-        <h2 className="pb-title max-w-[13ch] text-pb-deep">{display(fr ? "Les prochains sortent ici" : "The next ones land here")}</h2>
+        <Title className="text-pb-deep" outline={fr ? "Les prochains" : "The next ones"} hand={fr ? "sortent ici" : "land here"} />
         <p className="max-w-[34ch] text-[19px] leading-[1.5]">
           {fr ? "Nouvelles saveurs et fournées du jour, d’abord sur Instagram : " : "New flavours and today’s batch, first on Instagram: "}
-          <a href={instagramUrl} target="_blank" rel="noreferrer" className="font-bold text-pb-deep underline underline-offset-4">@{business.instagram}</a>
+          <a href={instagramUrl} target="_blank" rel="noreferrer" className="text-pb-deep underline underline-offset-4">@{business.instagram}</a>
         </p>
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">

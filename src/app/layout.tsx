@@ -21,6 +21,13 @@ const title = "Le Petit Bleu, donuts artisanaux à Moncton";
 const description =
   "Dix donuts artisanaux et du café de spécialité à Moncton. Compose ta boîte de 6, 12 ou 24 et passe la chercher.";
 
+const caveat = localFont({
+  src: "./fonts/caveat-latin.woff2",
+  variable: "--font-caveat",
+  weight: "400 700",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://lepetitbleu.vercel.app"),
   title,
@@ -36,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${cottorway.variable} ${dazzle.variable} h-full antialiased`}
+      className={`${cottorway.variable} ${dazzle.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white">
         {children}
